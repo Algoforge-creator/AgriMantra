@@ -1,0 +1,191 @@
+/* High Contrast Mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-green-dark: #006400; /* Darker Green */
+        --color-green-medium: #008000; /* Green */
+        --color-green-light: #32CD32; /* Lime Green */
+        --color-soil-dark: #5C4033; /* Darker Brown */
+        --color-soil-medium: #A0522D; /* Sienna */
+        --color-sky-light: #4682B4; /* Steel Blue */
+        --color-sky-medium: #6A5ACD; /* Slate Blue */
+        --color-text-dark: #eee;
+        --color-text-light: #000;
+        --color-accent: #FFFF00; /* Bright Yellow */
+        --color-background-light: #333;
+        --color-background-dark: #000;
+
+        /* New priority colors for dark mode */
+        --color-priority-high: #FF6347; /* Tomato */
+        --color-priority-medium: #FFD700; /* Gold */
+        --color-priority-low: #ADFF2F; /* GreenYellow */
+    }
+
+    body {
+        background: linear-gradient(135deg, var(--color-background-dark) 0%, #1a1a1a 100%);
+        color: var(--color-text-dark);
+    }
+
+    header {
+        background-color: var(--color-green-dark);
+        color: var(--color-text-dark);
+    }
+
+    .logo h1 {
+        color: var(--color-accent);
+    }
+
+    nav a {
+        color: var(--color-text-dark);
+    }
+
+    nav a:hover, nav a.active {
+        color: var(--color-accent);
+        border-bottom-color: var(--color-accent);
+    }
+
+    #language-switcher, #add-crop-btn {
+        background-color: var(--color-green-medium);
+        color: var(--color-text-dark);
+        border-color: var(--color-green-light);
+    }
+
+    #add-crop-btn {
+        background-color: var(--color-accent);
+        color: var(--color-background-dark);
+    }
+
+    .page-section, .widget, .crop-card, .chat-popup-container, .voice-assistant-container, .modal-content,
+    .scheme-card, #all-tasks-container {
+        background-color: var(--color-background-light);
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .section-title, .widget h3, .crop-card h3, .modal-content h3, #voice-output, .scheme-card h4, .task-info strong {
+        color: var(--color-green-light);
+    }
+
+    .chat-header {
+        background-color: var(--color-green-dark);
+        color: var(--color-text-dark);
+    }
+
+    .chat-header h3, .chat-header-actions button {
+        color: var(--color-text-light);
+    }
+
+    .chat-messages {
+        background-color: #2a2a2a;
+    }
+
+    .chat-message.user .chat-bubble {
+        background-color: var(--color-green-medium);
+        color: var(--color-text-dark);
+    }
+
+    .chat-message.agrimantra .chat-bubble {
+        background-color: #555;
+        color: var(--color-text-dark);
+    }
+
+    .chat-input-area {
+        background-color: #2a2a2a;
+        border-top-color: #444;
+    }
+
+    #chat-input {
+        background-color: #444;
+        color: var(--color-text-dark);
+        border-color: #666;
+    }
+
+    #send-chat-btn {
+        background-color: var(--color-green-medium);
+        color: var(--color-text-dark);
+    }
+
+    #start-voice-btn {
+        background-color: var(--color-sky-medium);
+        color: var(--color-text-dark);
+    }
+
+    .task-reminder-card.priority-high {
+        background-color: #4d2600; /* Darker red-orange for contrast */
+        border-left-color: var(--color-priority-high);
+    }
+    .task-reminder-card.priority-high i {
+        color: var(--color-priority-high);
+    }
+
+    .task-reminder-card.priority-medium {
+        background-color: #4d4000; /* Darker gold for contrast */
+        border-left-color: var(--color-priority-medium);
+    }
+    .task-reminder-card.priority-medium i {
+        color: var(--color-priority-medium);
+    }
+
+    .task-reminder-card.priority-low {
+        background-color: #2a3d0a; /* Darker green-yellow for contrast */
+        border-left-color: var(--color-priority-low);
+    }
+    .task-reminder-card.priority-low i {
+        color: var(--color-priority-low);
+    }
+
+    .task-status-badge.pending {
+        background-color: var(--color-priority-high);
+    }
+
+    .task-status-badge.completed {
+        background-color: var(--color-green-medium);
+    }
+
+    .task-item {
+        border-bottom-color: #444;
+    }
+
+    .task-item:hover {
+        background-color: #444;
+    }
+
+    footer {
+        background-color: var(--color-background-light);
+        color: var(--color-text-dark);
+    }
+}
+
+/* Focus Styles for Keyboard Navigation */
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--border-radius-md); /* Match element border-radius */
+}
+
+/* Skip Link (optional, but good for accessibility) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-accent);
+    color: var(--color-green-dark);
+    padding: 8px;
+    z-index: 9999;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Screen Reader Only (SR-only) class */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

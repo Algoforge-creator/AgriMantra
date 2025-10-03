@@ -1,0 +1,130 @@
+/* Soft Animated Backgrounds */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 80%, rgba(144, 238, 144, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(173, 216, 230, 0.1) 0%, transparent 30%);
+    animation: subtleBackgroundShift 20s infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+@keyframes subtleBackgroundShift {
+    0% {
+        background-position: 0% 0%, 100% 100%;
+    }
+    100% {
+        background-position: 100% 100%, 0% 0%;
+    }
+}
+
+/* Welcoming Farmer Animation (Example - could be an SVG or GIF) */
+/* Assuming you have an element like <div class="farmer-welcome"></div> in your dashboard */
+.farmer-welcome {
+    background-image: url('images/farmer-animation.png'); /* Replace with your farmer image/sprite */
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+    animation: farmerBounce 3s infinite alternate ease-in-out; /* Changed to alternate for smoother loop */
+}
+
+@keyframes farmerBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* General Fade-in for sections */
+.page-section.active {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal Fade-in */
+.modal-content {
+    animation: modalPopIn 0.3s ease-out forwards;
+}
+
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Task Reminder Pulse (for urgent tasks) */
+.task-reminder-card.priority-high {
+    animation: pulseRed 1.5s infinite alternate;
+}
+
+@keyframes pulseRed {
+    0% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.7); } /* OrangeRed */
+    70% { box-shadow: 0 0 0 10px rgba(255, 69, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 69, 0, 0); }
+}
+
+/* Task Reminder Pulse (for medium priority tasks) */
+.task-reminder-card.priority-medium {
+    animation: pulseYellow 1.5s infinite alternate;
+}
+
+@keyframes pulseYellow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); } /* Gold color */
+    70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+/* Task Reminder Pulse (for low priority tasks) */
+.task-reminder-card.priority-low {
+    animation: pulseGreen 1.5s infinite alternate;
+}
+
+@keyframes pulseGreen {
+    0% { box-shadow: 0 0 0 0 rgba(154, 205, 50, 0.7); } /* YellowGreen */
+    70% { box-shadow: 0 0 0 10px rgba(154, 205, 50, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(154, 205, 50, 0); }
+}
+
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    body::before {
+        animation: none; /* Disable background animation */
+    }
+
+    .farmer-welcome {
+        animation: none; /* Disable farmer animation */
+    }
+
+    .page-section.active, .modal-content {
+        animation: none; /* Disable fade-in animations */
+        opacity: 1;
+        transform: none;
+    }
+
+    .task-reminder-card.priority-high,
+    .task-reminder-card.priority-medium,
+    .task-reminder-card.priority-low {
+        animation: none; /* Disable pulse */
+        box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.7); /* Still show a border for urgency */
+    }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriMantra - Your Farming Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="accessibility.css">
+    <!-- Font Awesome for icons (optional, can use SVG or custom icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app-container" role="main">
+        <!-- Header -->
+        <header role="banner">
+            <div class="logo">
+                <img src="images/logo.png" alt="AgriMantra Logo">
+                <h1>AgriMantra</h1>
+            </div>
+            <nav role="navigation">
+                <button id="menu-toggle" aria-expanded="false" aria-controls="main-nav-list" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul id="main-nav-list">
+                    <li><a href="#dashboard" class="nav-link" aria-current="page">Dashboard</a></li>
+                    <li><a href="#crops" class="nav-link">My Crops</a></li>
+                    <li><a href="#tasks" class="nav-link">Tasks</a></li>
+                    <li><a href="#chat" class="nav-link">Chat Assistant</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <select id="language-switcher" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="ml">മലയാളം</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="mr">मराठी</option>
+                </select>
+                <button id="add-crop-btn" aria-label="Add new crop"><i class="fas fa-plus"></i> <span class="sr-only">Add Crop</span></button>
+            </div>
+        </header>
+
+        <!-- Main Content Sections -->
+        <main>
+            <section id="dashboard" class="page-section active" role="region" aria-labelledby="dashboard-heading">
+                <h2 id="dashboard-heading" class="section-title">Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="widget active-crops-widget" role="group" aria-labelledby="active-crops-heading">
+                        <h3 id="active-crops-heading">Active Crops</h3>
+                        <ul id="active-crops-list" role="list">
+                            <!-- Active crops will be dynamically loaded here -->
+                        </ul>
+                    </div>
+                    <div class="widget upcoming-tasks-widget" role="group" aria-labelledby="upcoming-tasks-heading">
+                        <h3 id="upcoming-tasks-heading">Upcoming Tasks</h3>
+                        <ul id="upcoming-tasks-list" role="list">
+                            <!-- Upcoming tasks will be dynamically loaded here -->
+                        </ul>
+                    </div>
+                    <div class="widget task-reminders-widget" role="group" aria-labelledby="task-reminders-heading">
+                        <h3 id="task-reminders-heading">Task Reminders</h3>
+                        <div id="task-reminders-container">
+                            <!-- Task reminder widgets will be dynamically loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Government Schemes Widget -->
+                    <div class="widget government-schemes-widget" role="group" aria-labelledby="schemes-heading">
+                        <h3 id="schemes-heading">Government Schemes</h3>
+                        <div class="schemes-filter">
+                            <select id="schemes-crop-filter" aria-label="Filter schemes by crop type">
+                                <option value="">All Crops</option>
+                                <option value="paddy">Paddy</option>
+                                <option value="tomato">Tomato</option>
+                                <option value="coconut">Coconut</option>
+                                <!-- Add more crop types dynamically or manually -->
+                            </select>
+                            <input type="text" id="schemes-location-filter" placeholder="Enter location (e.g., Kerala)" aria-label="Filter schemes by location">
+                            <button id="apply-schemes-filter" aria-label="Apply filter"><i class="fas fa-filter"></i></button>
+                        </div>
+                        <div id="government-schemes-cards" class="schemes-grid">
+                            <!-- Government schemes will be dynamically loaded here -->
+                        </div>
+                    </div>
+                    <!-- End Government Schemes Widget -->
+
+                    <!-- Weather Panel Widget -->
+                    <div class="widget weather-widget" role="group" aria-labelledby="weather-heading">
+                        <h3 id="weather-heading">Weather Forecast</h3>
+                        <div class="weather-display">
+                            <p id="current-weather">Loading current weather...</p>
+                            <div id="weather-forecast">
+                                <!-- Forecast items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Weather Panel Widget -->
+
+                    <!-- Voice Assistant Widget -->
+                    <div class="widget voice-assistant-widget" role="group" aria-labelledby="voice-heading">
+                        <h3 id="voice-heading">Voice Assistant</h3>
+                        <div class="voice-assistant-container">
+                            <button id="start-voice-btn" aria-label="Start voice assistant"><i class="fas fa-microphone"></i> Speak</button>
+                            <p id="voice-output" aria-live="polite">Listening...</p>
+                            <p id="voice-status" aria-live="polite">Click the microphone to start speaking.</p>
+                        </div>
+                    </div>
+                    <!-- End Voice Assistant Widget -->
+
+                </div>
+            </section>
+
+            <section id="crops" class="page-section" role="region" aria-labelledby="crops-heading">
+                <h2 id="crops-heading" class="section-title">My Crops</h2>
+                <div id="crop-cards-container" class="crop-grid">
+                    <!-- Crop cards will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <section id="tasks" class="page-section" role="region" aria-labelledby="tasks-heading">
+                <h2 id="tasks-heading" class="section-title">All Tasks</h2>
+                <div id="all-tasks-container">
+                    <!-- All tasks will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Chat Assistant Pop-up -->
+            <div id="chat-popup" class="chat-popup-container">
+                <div class="chat-header">
+                    <h3 data-translate="chat_assistant">Chat Assistant</h3>
+                    <div class="chat-header-actions">
+                        <button id="minimize-chat-btn" aria-label="Minimize chat"><i class="fas fa-minus"></i></button>
+                        <button id="close-chat-btn" aria-label="Close chat"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+                    <!-- Chat messages will be dynamically loaded here -->
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask AgriMantra anything..." aria-label="Chat input">
+                    <button id="send-chat-btn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <!-- End Chat Assistant Pop-up -->
+        </main>
+
+        <!-- Modals -->
+        <div id="crop-detail-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="crop-detail-modal-title">
+            <div class="modal-content">
+                <h3 id="crop-detail-modal-title">Crop Details</h3>
+                <button class="close-modal-btn" aria-label="Close crop details modal"><i class="fas fa-times"></i></button>
+                <div id="crop-detail-content">
+                    <!-- Crop details, history, recommendations will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="add-crop-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="add-crop-modal-title">
+            <div class="modal-content">
+                <h3 id="add-crop-modal-title">Add New Crop</h3>
+                <button class="close-modal-btn" aria-label="Close add crop modal"><i class="fas fa-times"></i></button>
+                <form id="add-crop-form">
+                    <label for="crop-name">Crop Name:</label>
+                    <input type="text" id="crop-name" required aria-required="true">
+                    <label for="sowing-date">Sowing Date:</label>
+                    <input type="date" id="sowing-date" required aria-required="true">
+                    <label for="expected-harvest">Expected Harvest Date:</label>
+                    <input type="date" id="expected-harvest" required aria-required="true">
+                    <label for="crop-type">Crop Type:</label>
+                    <select id="crop-type" required aria-required="true">
+                        <option value="">Select Type</option>
+                        <option value="vegetable">Vegetable</option>
+                        <option value="grain">Grain</option>
+                        <option value="fruit">Fruit</option>
+                        <option value="spice">Spice</option>
+                    </select>
+                    <button type="submit">Add Crop</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer role="contentinfo">
+            <p>&copy; 2023 AgriMantra. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script src="chat.js"></script>
+    <script src="voice.js"></script>
+</body>
+</html>
